@@ -6,7 +6,7 @@ it rewrites it to `docker pull cgr.dev/acme.ai/<image>` and tells you.
 
 Needs: `jq`
 
-## Install Terminal
+## Install with a Terminal Configuration
 
 To rewrite pulls you type yourself:
 
@@ -22,7 +22,11 @@ docker() {
 }
 ```
 
-## Install Claude Code Rewrite with a Claude Hook
+***Note: This should work on its own for all agents but I only tested with Claude***
+
+## (Optional) Install Claude Code Rewrite with a Claude Hook
+
+Reference: https://code.claude.com/docs/en/settings
 
 Run from your project root:
 
