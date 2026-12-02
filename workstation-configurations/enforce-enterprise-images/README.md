@@ -6,6 +6,8 @@ it rewrites it to `docker pull cgr.dev/acme.ai/<image>` and tells you.
 
 Needs: `jq`
 
+***Disclaimer: This configuration can be overridden by a developer, this is intended to be used to prevent pulling unsupported images from the free tier inadvertenly or via an LLM hallucinations
+
 ## Install with a Terminal Configuration
 
 To rewrite pulls you type yourself:
