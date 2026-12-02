@@ -10,7 +10,7 @@ Needs: `jq`
 
 To rewrite pulls you type yourself:
 
-**1. Add this to to your shell profile (`~/.bash_profile` for bash on Mac, ~/.bashrc for bash on Linux, or ~/.zshrc for using zsh shell on Mac)**
+Add this to to your shell profile (`~/.bash_profile` for bash on Mac, ~/.bashrc for bash on Linux, or ~/.zshrc for using zsh shell on Mac)**
 
 ```bash
 docker() {
