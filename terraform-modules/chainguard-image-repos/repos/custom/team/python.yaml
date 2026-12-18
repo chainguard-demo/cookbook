@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../schema.json
+source: python
+bindings:
+  - common
+dev_overlay:
+  contents:
+    packages:
+      # An enterprise package, served only from the organization's private
+      # APK repository.
+      - gosu-1.11

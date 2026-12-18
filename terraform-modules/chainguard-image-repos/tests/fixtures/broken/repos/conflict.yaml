@@ -1,0 +1,9 @@
+source: nginx
+bindings:
+  - common
+  - runas
+overlay:
+  environment:
+    TZ: Europe/London
+  accounts:
+    run_as: "1000"

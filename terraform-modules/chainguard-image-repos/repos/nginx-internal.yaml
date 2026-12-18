@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=./schema.json
+source: nginx
+bindings:
+  - common
+overlay:
+  annotations:
+    com.example/team: platform
+    com.example/exposure: internal

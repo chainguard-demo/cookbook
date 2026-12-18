@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=./schema.json
+source: go-fips
+bindings:
+  - common
+overlay:
+  contents:
+    packages:
+      - git
+  annotations:
+    com.example/team: platform

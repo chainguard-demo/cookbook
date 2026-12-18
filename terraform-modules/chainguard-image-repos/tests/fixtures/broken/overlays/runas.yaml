@@ -1,0 +1,4 @@
+accounts:
+  run_as: "65532"
+annotations:
+  com.example/x: "1"

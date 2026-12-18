@@ -1,0 +1,10 @@
+source: typed
+# PORT as a number matches common's "8080": the overlay type makes both strings.
+bindings:
+  - common
+overlay:
+  environment:
+    PORT: 8080
+  contents:
+    packages:
+      - curl
