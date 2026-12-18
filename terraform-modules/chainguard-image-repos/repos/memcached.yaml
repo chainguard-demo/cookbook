@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=./schema.json
+source: memcached
+bindings:
+  - common

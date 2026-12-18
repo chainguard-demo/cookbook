@@ -1,0 +1,11 @@
+source: nginx
+tag_overlays:
+  3.10:
+    environment:
+      A: b
+  1.0:
+    environment:
+      A: b
+  "1":
+    environment:
+      A: b

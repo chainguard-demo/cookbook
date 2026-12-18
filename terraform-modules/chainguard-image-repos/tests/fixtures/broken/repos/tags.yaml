@@ -1,0 +1,11 @@
+source: nginx
+tag_bindings:
+  "-bad":
+    - common
+tag_overlays:
+  latest:
+    environment:
+      A: b
+  LATEST:
+    environment:
+      A: b

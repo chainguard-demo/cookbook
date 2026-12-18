@@ -1,0 +1,4 @@
+environment:
+  PORT: "8080"
+annotations:
+  com.example/org: example-corp

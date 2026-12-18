@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=./schema.json
+source: perl
+bindings:
+  - common
+dev_bindings:
+  - debug-tools
+overlay:
+  contents:
+    packages:
+      - curl
+      - jq

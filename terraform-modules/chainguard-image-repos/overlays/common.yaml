@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=./schema.json
+# The organization's defaults; most repos bind it with bindings: [common].
+environment:
+  TZ: UTC
+annotations:
+  com.example/org: example-corp
+
+# Trust the corporate CA. The content must be a real PEM certificate.
+# certificates:
+#   additional:
+#     - name: corp-root-ca
+#       content: |
+#         -----BEGIN CERTIFICATE-----
+#         ...
+#         -----END CERTIFICATE-----
+
+# Point apk at the internal mirror at runtime. This replaces the image's
+# default repositories and doesn't affect which packages Custom Assembly
+# installs at build time. runtime_keyring is only needed if the mirror
+# re-signs packages.
+# contents:
+#   runtime_repositories:
+#     - https://artifactory.example.com/artifactory/api/apk/chainguard
+#   runtime_keyring:
+#     - name: chainguard.rsa.pub
+#       content: |
+#         -----BEGIN PUBLIC KEY-----
+#         ...
+#         -----END PUBLIC KEY-----

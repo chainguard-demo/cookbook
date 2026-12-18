@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=./schema.json
+source: python
+bindings:
+  - common
+overlay:
+  contents:
+    packages:
+      - git
+      - make
+      - build-base
+      # Chainguard fills in {{major}} and {{minor}} from each tag's Python
+      # version when it builds the tag, so 3.12 tags get py3.12-pytest.
+      - py{{major}}.{{minor}}-pytest
+tag_bindings:
+  "3.10":
+    - pip
+tag_overlays:
+  "3.13":
+    contents:
+      packages:
+        - py3.13-pip

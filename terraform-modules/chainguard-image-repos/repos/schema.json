@@ -1,0 +1,236 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Chainguard image repo",
+  "description": "One file per repo in repos/. The filename is the repo name and its directory is the folder.",
+  "type": "object",
+  "required": [
+    "source"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "source": {
+      "description": "Catalog image to sync from, even when it matches the filename. It can't be changed once the repo exists.",
+      "type": "string"
+    },
+    "bindings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Shared overlays from overlays/ to bind to every tag, by filename. They must not set a key to a different value than each other or overlay."
+    },
+    "dev_bindings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Shared overlays from overlays/ to bind to \"-dev\" tags, by filename. They must not set a key to a different value than each other or dev_overlay."
+    },
+    "tag_bindings": {
+      "description": "Shared overlays from overlays/ to bind to exact tags: tag to list of filenames. Quote number-like tags such as \"3.10\". An overlay can be bound to a repo only once.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[A-Za-z0-9_][A-Za-z0-9._-]{0,127}$"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "overlay": {
+      "description": "Custom Assembly overlay applied to every tag.",
+      "$ref": "#/definitions/overlay"
+    },
+    "dev_overlay": {
+      "description": "Custom Assembly overlay applied only to \"-dev\" tags, on top of overlay.",
+      "$ref": "#/definitions/overlay"
+    },
+    "tag_overlays": {
+      "description": "Custom Assembly overlays keyed by exact tag, applied on top of overlay and dev_overlay. Quote number-like tags such as \"3.10\".",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[A-Za-z0-9_][A-Za-z0-9._-]{0,127}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/definitions/overlay"
+      }
+    }
+  },
+  "definitions": {
+    "overlay": {
+      "description": "A Custom Assembly overlay in the API's CustomOverlay shape, the same shape chainctl images overlays create -f accepts.",
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "contents": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "packages": {
+              "description": "Packages to add to the image. {{major}} and {{minor}} are filled in from each tag's version.",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "runtime_repositories": {
+              "description": "APK repository URLs written to /etc/apk/repositories in the image, replacing the defaults. Build-time resolution is unaffected.",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "runtime_keyring": {
+              "description": "APK signing public keys written to /etc/apk/keys.",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "content"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "content": {
+                    "type": "string",
+                    "description": "PEM content."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "environment": {
+          "description": "Environment variables. Names starting with CHAINGUARD_ are reserved.",
+          "type": "object",
+          "propertyNames": {
+            "not": {
+              "pattern": "^CHAINGUARD_"
+            }
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "annotations": {
+          "description": "Image annotations. Keys starting with dev.chainguard. or org.opencontainers. are reserved.",
+          "type": "object",
+          "propertyNames": {
+            "not": {
+              "pattern": "^(dev\\.chainguard\\.|org\\.opencontainers\\.)"
+            }
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "accounts": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "run_as": {
+              "description": "User the image runs as. Not accepted as an overlay's only field.",
+              "type": "string"
+            },
+            "users": {
+              "description": "User accounts to add.",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "username"
+                ],
+                "properties": {
+                  "username": {
+                    "type": "string"
+                  },
+                  "uid": {
+                    "type": "integer"
+                  },
+                  "gid": {
+                    "type": "integer"
+                  },
+                  "group_name": {
+                    "type": "string"
+                  },
+                  "shell": {
+                    "type": "string"
+                  },
+                  "home_dir": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "groups": {
+              "description": "Groups to add.",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "groupname"
+                ],
+                "properties": {
+                  "groupname": {
+                    "type": "string"
+                  },
+                  "gid": {
+                    "type": "integer"
+                  },
+                  "members": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "certificates": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "additional": {
+              "description": "Additional certificates.",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "content"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "content": {
+                    "type": "string",
+                    "description": "PEM content."
+                  }
+                }
+              }
+            },
+            "providers": {
+              "description": "Packages that provide certificates.",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

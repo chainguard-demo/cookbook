@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=./schema.json
+# pip for whichever Python version the tag it's bound to has.
+contents:
+  packages:
+    - py{{major}}.{{minor}}-pip

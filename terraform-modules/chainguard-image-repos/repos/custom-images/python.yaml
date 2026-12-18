@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../schema.json
+source: python
+bindings:
+  - common
+overlay:
+  contents:
+    packages:
+      - curl
+      - jq
+      # An enterprise package, served only from the organization's private
+      # APK repository.
+      - asciinema

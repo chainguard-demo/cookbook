@@ -1,0 +1,12 @@
+source: python
+dev_bindings:
+  - debug
+tag_bindings:
+  "3.10":
+    - common
+tag_overlays:
+  "3.13":
+    contents:
+      packages:
+        - py3.13-pip
+  "3.14":

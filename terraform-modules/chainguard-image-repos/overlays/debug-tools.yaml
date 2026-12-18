@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=./schema.json
+contents:
+  packages:
+    - strace
+    - gdb
